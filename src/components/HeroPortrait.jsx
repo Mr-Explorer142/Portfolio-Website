@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Braces, Code2, Database, Server } from "lucide-react";
 
 const technologies = [
+  { name: "TypeScript", icon: Code2, position: "hero-tech-typescript" },
   { name: "Laravel", icon: Server, position: "hero-tech-laravel" },
   { name: "React", icon: Code2, position: "hero-tech-react" },
   { name: "MySQL", icon: Database, position: "hero-tech-mysql" },
@@ -41,7 +42,7 @@ export function HeroPortrait({ name, title, imageSrc }) {
           </div>
           <div className="ml-2 flex h-full items-center border-b border-accent px-3 text-slate-700 dark:text-slate-200">
             <Code2 className="mr-2 h-3.5 w-3.5 text-accent" />
-            tamim.jsx
+            tamim.tsx
           </div>
           <span className="ml-auto text-slate-500 dark:text-slate-400">TSX</span>
         </div>

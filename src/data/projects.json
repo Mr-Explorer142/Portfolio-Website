@@ -1,5 +1,35 @@
 [
   {
+    "id": "taskmate",
+    "title": "TaskMate — Task Marketplace & Team-Building Platform",
+    "image": "/images/taskmate-preview.png",
+    "imageAlt": "TaskMate task marketplace and team-building platform preview",
+    "subtitle": "Full-Stack Marketplace for Graduates, Teams, and Companies",
+    "description": [
+      "Built a full-stack task marketplace where graduates learn through real projects while companies find and train emerging talent.",
+      "Implemented fixed-size team building with application workflows, owner authorization, task-scoped messaging, points exchange, and mutual reviews.",
+      "Added Sanctum authentication, email verification, Google/GitHub social login, searchable task listings, filters, sorting, and pagination.",
+      "Developed a points wallet with escrow tracking, transaction history, conversations, unread counts, and cloud storage for CVs and avatars."
+    ],
+    "tags": [
+      "PHP",
+      "TypeScript",
+      "Laravel",
+      "React",
+      "Zustand",
+      "shadcn/ui",
+      "Tailwind CSS",
+      "MySQL",
+      "Laravel Sanctum",
+      "Laravel Socialite",
+      "Spatie Query Builder",
+      "Cloudflare R2",
+      "Cloudinary"
+    ],
+    "githubLink": "https://github.com/Mr-Explorer142/TaskMate",
+    "liveLink": "https://task-mate-olive-phi.vercel.app/"
+  },
+  {
     "id": "mentorchai",
     "title": "MentorChai",
     "image": "/images/mentorchai-preview.png",

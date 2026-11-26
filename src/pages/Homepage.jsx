@@ -37,7 +37,7 @@ const skillCategories = [
   {
     category: "Programming Languages",
     icon: Code2,
-    skills: ["JavaScript", "PHP", "Python"],
+    skills: ["JavaScript", "TypeScript", "PHP"],
   },
   {
     category: "Frontend",
@@ -63,8 +63,8 @@ const skillCategories = [
 
 const skillIcons = {
   JavaScript: Code2,
+  TypeScript: Code2,
   PHP: Code2,
-  Python: Code2,
   Bootstrap: Layers,
   "Tailwind CSS": Layers,
   "Vue.js": Layers,
@@ -119,7 +119,7 @@ export function Homepage() {
                     <span>$ explore --projects</span>
                   </Button>
                 </a>
-                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <a href="https://drive.google.com/file/d/191T50NAoCPG-sw_zY18VHDOsJ59HyCg0/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                   <Button variant="outline" className="w-full gap-1 px-2 text-[10px] transition-all hover:-translate-y-0.5 hover:shadow-glow-subtle sm:w-auto sm:gap-2 sm:px-6 sm:text-sm sm:h-12">
                     <FileDown className="h-3 w-3 text-accent sm:h-4 sm:w-4" />
                     <span>Resume</span>
@@ -141,7 +141,7 @@ export function Homepage() {
 
               <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-border/70 pt-5 font-mono">
                 <div>
-                  <p className="text-lg font-bold text-primary">02+</p>
+                  <p className="text-lg font-bold text-primary">03+</p>
                   <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Projects</p>
                 </div>
                 <div>
@@ -187,7 +187,7 @@ export function Homepage() {
             {projectsData.map((project, index) => (
               <Card
                 key={project.id}
-                className="overflow-hidden flex flex-col justify-between bg-card hover:-translate-y-1 transition-transform duration-300 group"
+                className="overflow-hidden flex flex-col justify-start bg-card text-left hover:-translate-y-1 transition-transform duration-300 group"
               >
                 <ProjectImage project={project} />
                 <div>
@@ -221,7 +221,7 @@ export function Homepage() {
                     </div>
                   </CardContent>
                 </div>
-                <CardFooter className="pt-4 flex items-center justify-between font-mono text-xs">
+                <CardFooter className="mt-auto pt-4 flex items-center justify-between font-mono text-xs">
                   <a
                     href={project.githubLink}
                     target="_blank"

@@ -10,7 +10,7 @@ export function TerminalMockup() {
     name: profile.name,
     title: profile.title,
     location: profile.location,
-    skills: ["PHP", "Laravel", "MySQL", "JavaScript", "React", "Vue.js", "Docker", "Git", "GitHub"],
+    skills: ["PHP", "Laravel", "MySQL", "JavaScript", "TypeScript", "React", "Vue.js", "Docker", "Git", "GitHub"],
   };
 
   const terminalContent = activeTab === "profile.json"

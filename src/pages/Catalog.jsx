@@ -42,7 +42,7 @@ export function Catalog() {
       const matchesSearch =
         project.title.toLowerCase().includes(query) ||
         project.subtitle.toLowerCase().includes(query) ||
-        project.description.toLowerCase().includes(query) ||
+        project.description.join(" ").toLowerCase().includes(query) ||
         project.tags.some((t) => t.toLowerCase().includes(query));
 
       return matchesTag && matchesSearch;
@@ -76,7 +76,7 @@ export function Catalog() {
           </h1>
 
           <p className="text-muted-foreground text-sm font-mono max-w-2xl leading-relaxed">
-            Academic and personal projects built with Laravel, React, and related technologies.
+            Academic and personal projects built with Laravel, React, TypeScript, and related technologies.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ export function Catalog() {
               <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
               <Input
                 type="text"
-                placeholder="Search projects or technologies (e.g. Laravel, React, MySQL)..."
+                placeholder="Search projects or technologies (e.g. Laravel, React, TypeScript)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
@@ -154,7 +154,7 @@ export function Catalog() {
               <Card
                 key={project.id}
                 data-scroll-reveal
-                className="overflow-hidden flex flex-col justify-between bg-card hover:-translate-y-1 transition-transform duration-300 group"
+                className="overflow-hidden flex flex-col justify-start bg-card text-left hover:-translate-y-1 transition-transform duration-300 group"
               >
                 <ProjectImage project={project} />
                 <div>
@@ -198,7 +198,7 @@ export function Catalog() {
                 </div>
 
                 {/* Footer Links */}
-                <CardFooter className="pt-4 flex items-center justify-between font-mono text-xs">
+                <CardFooter className="mt-auto pt-4 flex items-center justify-between font-mono text-xs">
                   <a
                     href={project.githubLink}
                     target="_blank"
