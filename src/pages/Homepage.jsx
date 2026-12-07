@@ -19,6 +19,9 @@ import {
   Sparkles,
   Wrench,
   FileDown,
+  BrainCircuit,
+  Flame,
+  Table2,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import projectsData from "../data/projects.json";
@@ -37,7 +40,7 @@ const skillCategories = [
   {
     category: "Programming Languages",
     icon: Code2,
-    skills: ["JavaScript", "TypeScript", "PHP"],
+    skills: ["JavaScript", "TypeScript", "PHP", "Python"],
   },
   {
     category: "Frontend",
@@ -47,12 +50,17 @@ const skillCategories = [
   {
     category: "Backend Framework",
     icon: Server,
-    skills: ["Laravel"],
+    skills: ["Laravel", "FastAPI"],
   },
   {
     category: "Databases",
     icon: Database,
     skills: ["MySQL", "PostgreSQL"],
+  },
+  {
+    category: "AI / Machine Learning",
+    icon: BrainCircuit,
+    skills: ["Hugging Face", "PyTorch", "pandas"],
   },
   {
     category: "Tools",
@@ -70,6 +78,11 @@ const skillIcons = {
   "Vue.js": Layers,
   React: Layers,
   Laravel: Server,
+  FastAPI: Server,
+  Python: Code2,
+  "Hugging Face": BrainCircuit,
+  PyTorch: Flame,
+  pandas: Table2,
   MySQL: Database,
   PostgreSQL: Database,
   Git: GitBranch,
@@ -141,7 +154,7 @@ export function Homepage() {
 
               <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-border/70 pt-5 font-mono">
                 <div>
-                  <p className="text-lg font-bold text-primary">03+</p>
+                  <p className="text-lg font-bold text-primary">04</p>
                   <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Projects</p>
                 </div>
                 <div>
@@ -172,7 +185,7 @@ export function Homepage() {
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">Selected Projects</h2>
               <p className="text-muted-foreground text-sm mt-1 max-w-xl font-mono">
-                Academic and personal projects, with their repositories and live demos.
+                A quick look at selected work — open a project for the full overview, stack, and links.
               </p>
             </div>
             <Link to="/projects">
@@ -187,59 +200,68 @@ export function Homepage() {
             {projectsData.map((project, index) => (
               <Card
                 key={project.id}
-                className="overflow-hidden flex flex-col justify-start bg-card text-left hover:-translate-y-1 transition-transform duration-300 group"
+                className="overflow-hidden flex flex-col bg-card text-left hover:-translate-y-1 transition-transform duration-300 group"
               >
                 <ProjectImage project={project} />
-                <div>
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between text-xs font-mono text-muted-foreground mb-1">
-                      <span className="text-accent font-bold">PROJECT_0{index + 1}</span>
-                    </div>
-                    <CardTitle className="text-xl group-hover:text-accent transition-colors font-bold">
-                      {project.title}
-                    </CardTitle>
-                    <CardDescription className="text-xs font-mono text-muted-foreground pt-1">
-                      {project.subtitle}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="text-sm leading-relaxed text-muted-foreground">
-                      <span className="font-mono text-[11px] text-accent block font-semibold mb-1 uppercase tracking-wider">
-                        <Code2 className="w-3.5 h-3.5 inline mr-1" />
-                        Project Overview
-                      </span>
-                      <ul className="list-disc pl-4 space-y-1 text-[12px] leading-relaxed">
-                        {project.description.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.tags.map((tag) => (
-                        <Badge key={tag} variant="default" className="text-[11px]">{tag}</Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </div>
-                <CardFooter className="mt-auto pt-4 flex items-center justify-between font-mono text-xs">
-                  <a
-                    href={project.githubLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-accent transition-colors"
-                  >
-                    <FaGithub className="w-4 h-4" />
-                    <span>Repository</span>
-                  </a>
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-accent hover:text-primary transition-colors font-semibold"
-                  >
-                    <span>Live Demo</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between text-xs font-mono text-muted-foreground mb-1">
+                    <span className="text-accent font-bold">PROJECT_0{index + 1}</span>
+                  </div>
+                  <CardTitle className="text-xl leading-snug group-hover:text-accent transition-colors font-bold line-clamp-2 min-h-[3.5rem]">
+                    {project.title}
+                  </CardTitle>
+                  <CardDescription className="text-xs font-mono text-muted-foreground pt-1 line-clamp-2 min-h-[2rem]">
+                    {project.subtitle}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="pb-0">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.slice(0, 4).map((tag) => (
+                      <Badge key={tag} variant="default" className="text-[11px]">{tag}</Badge>
+                    ))}
+                    {project.tags.length > 4 && (
+                      <Badge
+                        variant="accent"
+                        className="text-[11px]"
+                        title={project.tags.slice(4).join(", ")}
+                      >
+                        +{project.tags.length - 4}
+                      </Badge>
+                    )}
+                  </div>
+                </CardContent>
+                <CardFooter className="mt-auto pt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 font-mono text-xs">
+                  <div className="flex items-center gap-4">
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-accent transition-colors"
+                    >
+                      <FaGithub className="w-4 h-4" />
+                      <span>Source</span>
+                    </a>
+                    {project.liveLink && (
+                      <>
+                        <span className="h-3 w-px bg-border" aria-hidden="true" />
+                        <a
+                          href={project.liveLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-accent transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Demo</span>
+                        </a>
+                      </>
+                    )}
+                  </div>
+                  <Link to={`/projects#project-${project.id}`} className="ml-auto shrink-0">
+                    <Button variant="cyber" size="sm" className="gap-1.5">
+                      <span>See Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Button>
+                  </Link>
                 </CardFooter>
               </Card>
             ))}

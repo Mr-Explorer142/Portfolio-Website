@@ -83,5 +83,34 @@
     ],
     "githubLink": "https://github.com/Mr-Explorer142/PonnoKini",
     "liveLink": "https://ponno-kini.vercel.app"
+  },
+  {
+    "id": "telesense",
+    "title": "TeleSense — AI-Powered Telecom Complaint Analyzer",
+    "image": "/images/telesense-preview.png",
+    "imageAlt": "TeleSense telecom feedback analytics dashboard preview",
+    "subtitle": "Telecom Feedback Sentiment & Category Intelligence",
+    "description": [
+      "Built an AI-powered telecom feedback platform that analyzes complaints and reviews for sentiment and complaint category, stores them in MySQL, and surfaces operational analytics.",
+      "Implemented FastAPI endpoints for single-item analysis, CSV batch uploads up to 500 rows, filtered pagination, and summary/trend analytics powered by pandas.",
+      "Integrated Hugging Face transformers for sentiment (DistilBERT) and zero-shot category classification (BART), cached as a singleton for CPU inference.",
+      "Delivered a React 19 dashboard with Recharts visualizations, feedback filters, dark mode, and a pytest suite backed by in-memory SQLite."
+    ],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "MySQL",
+      "SQLAlchemy",
+      "Hugging Face",
+      "PyTorch",
+      "pandas",
+      "Recharts",
+      "pytest"
+    ],
+    "githubLink": "https://github.com/Mr-Explorer142/TeleSense",
+    "liveLink": ""
   }
 ]

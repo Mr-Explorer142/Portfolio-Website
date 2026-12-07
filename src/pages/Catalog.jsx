@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { 
   ArrowLeft, 
   Search, 
@@ -20,8 +20,10 @@ import { profile } from "../data/profile";
 import { ProjectImage } from "../components/ProjectImage";
 
 export function Catalog() {
+  const { hash } = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState("ALL");
+  const activeProjectId = hash.slice(1);
 
   // Extract all unique tags across projects
   const allTags = useMemo(() => {
@@ -76,7 +78,7 @@ export function Catalog() {
           </h1>
 
           <p className="text-muted-foreground text-sm font-mono max-w-2xl leading-relaxed">
-            Academic and personal projects built with Laravel, React, TypeScript, and related technologies.
+            Academic and personal projects built with Laravel, React, TypeScript, Python, FastAPI, and related technologies.
           </p>
         </div>
 
@@ -153,8 +155,13 @@ export function Catalog() {
             {filteredProjects.map((project, idx) => (
               <Card
                 key={project.id}
+                id={`project-${project.id}`}
                 data-scroll-reveal
-                className="overflow-hidden flex flex-col justify-start bg-card text-left hover:-translate-y-1 transition-transform duration-300 group"
+                className={`overflow-hidden flex flex-col justify-start bg-card text-left scroll-mt-24 hover:-translate-y-1 transition-transform duration-300 group ${
+                  activeProjectId === `project-${project.id}`
+                    ? "ring-2 ring-accent/70 ring-offset-2 ring-offset-background"
+                    : ""
+                }`}
               >
                 <ProjectImage project={project} />
                 <div>
@@ -209,15 +216,21 @@ export function Catalog() {
                     <span>Source Code</span>
                   </a>
 
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-accent hover:text-primary transition-colors font-semibold"
-                  >
-                    <span>Live Demo</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  {project.liveLink ? (
+                    <a
+                      href={project.liveLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-accent hover:text-primary transition-colors font-semibold"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                      <span>Repo only</span>
+                    </span>
+                  )}
                 </CardFooter>
               </Card>
             ))}
