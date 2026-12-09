@@ -111,6 +111,16 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  useEffect(() => {
+    // Tell the inline boot loader that the app has painted its first frame.
+    const frame = window.requestAnimationFrame(() => {
+      window.__portfolioReady = true;
+      window.dispatchEvent(new Event("portfolio:ready"));
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <BrowserRouter>
       <ScrollToTop />

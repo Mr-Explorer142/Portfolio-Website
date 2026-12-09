@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark scroll-smooth boot-loading">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='16 18 22 12 16 6'></polyline><polyline points='8 6 2 12 8 18'></polyline></svg>" />
@@ -79,13 +79,452 @@
         document.documentElement.style.colorScheme = savedTheme;
       })();
     </script>
+
+    <!-- Boot loader: inline critical styles so it paints before the JS bundle -->
+    <style id="boot-loader-styles">
+      :root {
+        --boot-bg: 98% 0.006 240;
+        --boot-fg: 24% 0.025 240;
+        --boot-muted: 48% 0.035 240;
+        --boot-accent: 54% 0.15 205;
+        --boot-track: 86% 0.025 240;
+      }
+
+      html.dark {
+        --boot-bg: 15% 0.02 250;
+        --boot-fg: 96% 0.01 240;
+        --boot-muted: 76% 0.015 250;
+        --boot-accent: 78% 0.16 205;
+        --boot-track: 36% 0.025 250;
+      }
+
+      html,
+      body {
+        background-color: oklch(var(--boot-bg));
+      }
+
+      html.boot-loading,
+      body.boot-loading {
+        overflow: hidden;
+      }
+
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background-color: oklch(var(--boot-bg));
+        color: oklch(var(--boot-fg));
+        transition:
+          opacity 400ms cubic-bezier(0.22, 0.61, 0.36, 1),
+          transform 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+        will-change: opacity, transform;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #boot-loader.is-exiting {
+        opacity: 0;
+        transform: scale(1.012);
+        pointer-events: none;
+      }
+
+      .boot-scene {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      .boot-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(oklch(var(--boot-accent) / 0.22) 1px, transparent 1.5px);
+        background-size: 24px 24px;
+        -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 0%, transparent 78%);
+        mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 0%, transparent 78%);
+        opacity: 0;
+        animation: boot-fade-in 900ms ease-out 120ms forwards;
+      }
+
+      .boot-glow {
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, oklch(var(--boot-accent) / 0.16), transparent 68%);
+        filter: blur(6px);
+        opacity: 0;
+        animation: boot-fade-in 1200ms ease-out 120ms forwards;
+      }
+
+      .boot-stack {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px;
+        transition:
+          opacity 260ms ease,
+          transform 360ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      #boot-loader.is-exiting .boot-stack {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      .boot-mark {
+        width: 52px;
+        height: 52px;
+        color: oklch(var(--boot-accent));
+        filter: drop-shadow(0 0 9px oklch(var(--boot-accent) / 0.3));
+        overflow: visible;
+        animation: boot-mark-bloom 1000ms ease-out 520ms both;
+      }
+
+      .boot-bracket,
+      .boot-slash {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: boot-draw 640ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+      }
+
+      .boot-bracket--left {
+        animation-delay: 60ms;
+      }
+
+      .boot-bracket--right {
+        animation-delay: 140ms;
+      }
+
+      .boot-slash {
+        stroke: oklch(var(--boot-fg) / 0.5);
+        animation-delay: 220ms;
+      }
+
+      .boot-track {
+        position: relative;
+        width: 132px;
+        height: 2px;
+        margin-top: 30px;
+        border-radius: 999px;
+        background-color: oklch(var(--boot-track));
+      }
+
+      .boot-fill {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        border-radius: inherit;
+        background: linear-gradient(90deg, oklch(var(--boot-accent) / 0.1), oklch(var(--boot-accent)));
+        box-shadow: 0 0 10px oklch(var(--boot-accent) / 0.35);
+        animation: boot-fill 1260ms cubic-bezier(0.25, 0.8, 0.25, 1) 220ms forwards;
+      }
+
+      .boot-fill::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background-color: oklch(var(--boot-accent));
+        box-shadow: 0 0 10px 3px oklch(var(--boot-accent) / 0.45);
+        transform: translate(50%, -50%);
+      }
+
+      .boot-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: oklch(var(--boot-muted));
+        opacity: 0;
+        animation: boot-fade-in 500ms ease-out 360ms forwards;
+      }
+
+      .boot-dots {
+        display: inline-flex;
+        gap: 3px;
+        padding-top: 1px;
+      }
+
+      .boot-dots i {
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        background-color: currentColor;
+        opacity: 0.25;
+        animation: boot-dot 1s ease-in-out infinite;
+      }
+
+      .boot-dots i:nth-child(2) {
+        animation-delay: 160ms;
+      }
+
+      .boot-dots i:nth-child(3) {
+        animation-delay: 320ms;
+      }
+
+      .boot-scan {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        left: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, oklch(var(--boot-accent) / 0.85), transparent);
+        box-shadow: 0 0 12px oklch(var(--boot-accent) / 0.4);
+        opacity: 0;
+        transform: scaleX(0);
+        pointer-events: none;
+      }
+
+      #boot-loader.is-exiting .boot-scan {
+        animation: boot-scan 380ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      .boot-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @keyframes boot-draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes boot-mark-bloom {
+        0% {
+          filter: drop-shadow(0 0 0 oklch(var(--boot-accent) / 0));
+        }
+        45% {
+          filter: drop-shadow(0 0 16px oklch(var(--boot-accent) / 0.55));
+        }
+        100% {
+          filter: drop-shadow(0 0 9px oklch(var(--boot-accent) / 0.3));
+        }
+      }
+
+      @keyframes boot-fade-in {
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes boot-fill {
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes boot-dot {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: translateY(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-1px);
+        }
+      }
+
+      @keyframes boot-scan {
+        0% {
+          opacity: 0;
+          transform: scaleX(0);
+        }
+        25% {
+          opacity: 0.9;
+        }
+        100% {
+          opacity: 0;
+          transform: scaleX(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #boot-loader {
+          transition-duration: 200ms;
+        }
+
+        .boot-bracket,
+        .boot-slash {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
+
+        .boot-mark {
+          animation: none;
+        }
+
+        .boot-grid,
+        .boot-glow,
+        .boot-status {
+          animation: none;
+          opacity: 1;
+        }
+
+        .boot-fill {
+          width: 100%;
+          animation: none;
+        }
+
+        .boot-dots i {
+          animation: none;
+          opacity: 0.6;
+        }
+
+        #boot-loader.is-exiting {
+          transform: none;
+        }
+
+        #boot-loader.is-exiting .boot-stack {
+          transform: none;
+        }
+
+        #boot-loader.is-exiting .boot-scan {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #boot-loader {
+          display: none !important;
+        }
+        html.boot-loading,
+        body.boot-loading {
+          overflow: auto !important;
+        }
+      </style>
+    </noscript>
+
     <!-- Google Fonts for Inter and JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-accent selection:text-background min-h-screen">
+    <div id="boot-loader" role="status" aria-live="polite">
+      <span class="boot-sr">Loading portfolio</span>
+      <div class="boot-scene" aria-hidden="true">
+        <div class="boot-grid"></div>
+        <div class="boot-glow"></div>
+        <div class="boot-stack">
+          <svg
+            class="boot-mark"
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path class="boot-bracket boot-bracket--left" pathLength="1" d="M24 18 10 32l14 14" />
+            <path class="boot-slash" pathLength="1" d="M37 14 27 50" />
+            <path class="boot-bracket boot-bracket--right" pathLength="1" d="M40 18l14 14-14 14" />
+          </svg>
+          <div class="boot-track">
+            <span class="boot-fill"></span>
+          </div>
+          <div class="boot-status">
+            <span>Initializing</span>
+            <span class="boot-dots"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <span class="boot-scan"></span>
+      </div>
+    </div>
+
     <div id="root"></div>
+
+    <script>
+      (() => {
+        const loader = document.getElementById("boot-loader");
+        if (!loader) return;
+
+        const root = document.documentElement;
+        const prefersReduced =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // Normal run: 1600ms boot sequence + 400ms reveal = 2000ms total.
+        const minVisible = prefersReduced ? 500 : 1600;
+        const maxVisible = prefersReduced ? 1200 : 2800;
+        const exitFallback = prefersReduced ? 340 : 520;
+        const startedAt = performance.now();
+        let appReady = false;
+        let finished = false;
+
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+
+          let fallback;
+
+          function cleanup() {
+            window.clearTimeout(fallback);
+            loader.removeEventListener("transitionend", onTransitionEnd);
+            root.classList.remove("boot-loading");
+            loader.remove();
+          }
+
+          function onTransitionEnd(event) {
+            if (event.target === loader) cleanup();
+          }
+
+          loader.classList.add("is-exiting");
+          loader.addEventListener("transitionend", onTransitionEnd);
+          fallback = window.setTimeout(cleanup, exitFallback);
+        };
+
+        const maybeFinish = () => {
+          if (!appReady) return;
+          const remaining = Math.max(0, minVisible - (performance.now() - startedAt));
+          window.setTimeout(finish, remaining);
+        };
+
+        window.addEventListener(
+          "portfolio:ready",
+          () => {
+            appReady = true;
+            maybeFinish();
+          },
+          { once: true },
+        );
+
+        // Cover the case where the app painted before this listener attached.
+        if (window.__portfolioReady) {
+          appReady = true;
+          maybeFinish();
+        }
+
+        // Hard cap: never hold the page hostage if the app fails to signal.
+        window.setTimeout(finish, maxVisible);
+      })();
+    </script>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
