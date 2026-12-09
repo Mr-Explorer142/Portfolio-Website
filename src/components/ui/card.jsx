@@ -3,7 +3,7 @@ import React from "react";
 export const Card = React.forwardRef(({ className = "", children, ...props }, ref) => (
   <div
     ref={ref}
-    className={`animated-card-border relative isolate rounded-xl bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 ${className}`}
+    className={`relative isolate rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:border-accent/40 hover:shadow-md ${className}`}
     {...props}
   >
     {children}

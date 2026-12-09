@@ -79,10 +79,10 @@ export function ContactSection() {
             CONTACT CHANNEL
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
-            Initialize Communication
+            Get in Touch
           </h2>
-          <p className="text-muted-foreground text-sm max-w-xl font-mono">
-            Have a question about my projects, an internship opportunity, or an idea to discuss? Send me a message or email me directly.
+          <p className="text-muted-foreground text-sm max-w-xl leading-relaxed">
+            Have a question about my projects, an opportunity to discuss, or an idea you want to build? Send me a message or email me directly.
           </p>
         </div>
 
@@ -148,15 +148,15 @@ export function ContactSection() {
 
               {status.submitted ? (
                 /* Success Banner */
-                <div role="status" aria-live="polite" className="p-8 text-center space-y-4 border border-emerald-500/40 bg-emerald-950/20 rounded-lg">
-                  <div className="w-12 h-12 rounded-full border border-emerald-400/50 bg-emerald-500/20 flex items-center justify-center mx-auto text-emerald-400 shadow-glow-accent">
+                <div role="status" aria-live="polite" className="p-8 text-center space-y-4 border border-emerald-500/40 bg-emerald-500/10 rounded-lg">
+                  <div className="w-12 h-12 rounded-full border border-emerald-500/50 bg-emerald-500/15 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400 shadow-glow-accent">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h3 className="font-mono text-lg font-bold text-emerald-300">
-                    TRANSMISSION_DELIVERED [200 OK]
+                  <h3 className="text-lg font-bold text-emerald-700 dark:text-emerald-300">
+                    Message sent successfully
                   </h3>
-                  <p className="font-mono text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
-                    Your message has been delivered. Thank you for reaching out.
+                  <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+                    Thanks for reaching out — I’ll get back to you soon.
                   </p>
                   <Button
                     onClick={() => setStatus({ submitting: false, submitted: false, error: null })}
@@ -164,22 +164,22 @@ export function ContactSection() {
                     size="sm"
                     className="mt-2"
                   >
-                    Send Another Transmission
+                    Send another message
                   </Button>
                 </div>
               ) : (
                 /* Form Fields */
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="flex items-center justify-between pb-3 mb-2">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-primary flex items-center gap-2">
+                    <span className="text-sm font-semibold text-primary flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-accent inline-block"></span>
-                      SEND_MESSAGE.POST
+                      Send a message
                     </span>
-                    <span className="font-mono text-[10px] text-muted-foreground">JSON Encoded</span>
+                    <span className="font-mono text-[11px] text-muted-foreground">Secure form</span>
                   </div>
 
                   {status.error && (
-                    <div role="alert" className="p-3 border border-rose-500/40 bg-rose-950/30 text-rose-300 rounded text-xs font-mono flex items-center gap-2">
+                    <div role="alert" className="p-3 border border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300 rounded text-sm flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>{status.error}</span>
                     </div>
@@ -261,12 +261,12 @@ export function ContactSection() {
                     {status.submitting ? (
                       <>
                         <span className="w-4 h-4 border-2 border-background border-t-transparent rounded-full animate-spin"></span>
-                        <span>DISPATCHING PACKET...</span>
+                        <span>Sending…</span>
                       </>
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        <span>DISPATCH TRANSMISSION</span>
+                        <span>Send Message</span>
                       </>
                     )}
                   </Button>

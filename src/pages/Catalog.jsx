@@ -77,7 +77,7 @@ export function Catalog() {
             Projects
           </h1>
 
-          <p className="text-muted-foreground text-sm font-mono max-w-2xl leading-relaxed">
+          <p className="text-muted-foreground text-sm max-w-2xl leading-relaxed">
             Academic and personal projects built with Laravel, React, TypeScript, Python, FastAPI, and related technologies.
           </p>
         </div>

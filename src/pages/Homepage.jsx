@@ -115,6 +115,14 @@ export function Homepage() {
                 {profile.title} · {profile.location}
               </p>
 
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                </span>
+                Open to opportunities
+              </div>
+
               <h1 className="text-4xl font-extrabold tracking-tight text-primary leading-[1.1] sm:text-5xl lg:text-6xl">
                 Hi, I’m {profile.name}.
                 <span className="mt-2 block text-transparent bg-clip-text bg-gradient-to-r from-accent via-cyan-300 to-primary">
@@ -126,44 +134,43 @@ export function Homepage() {
                 I create reliable full-stack web experiences, from backend APIs to polished interfaces.
               </p>
 
-              <div className="grid grid-cols-2 gap-3 pt-2 font-mono sm:flex sm:flex-wrap sm:items-center sm:gap-4">
-                <a href="#projects" className="w-full sm:w-auto">
-                  <Button variant="accent" className="w-full gap-1 px-2 text-[10px] shadow-glow-accent transition-transform hover:-translate-y-0.5 hover:shadow-glow-accent sm:w-auto sm:gap-2 sm:px-6 sm:text-sm sm:h-12">
-                    <span>$ explore --projects</span>
-                  </Button>
-                </a>
-                <a href="https://drive.google.com/file/d/191T50NAoCPG-sw_zY18VHDOsJ59HyCg0/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-                  <Button variant="outline" className="w-full gap-1 px-2 text-[10px] transition-all hover:-translate-y-0.5 hover:shadow-glow-subtle sm:w-auto sm:gap-2 sm:px-6 sm:text-sm sm:h-12">
-                    <FileDown className="h-3 w-3 text-accent sm:h-4 sm:w-4" />
-                    <span>Resume</span>
-                  </Button>
-                </a>
+              <div className="flex flex-col gap-3 pt-2 font-mono sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <Link to="/projects" className="w-full sm:w-auto">
-                  <Button variant="outline" className="w-full gap-1 px-2 text-[10px] transition-all hover:-translate-y-0.5 hover:shadow-glow-subtle sm:w-auto sm:gap-2 sm:px-6 sm:text-sm sm:h-12">
-                    <GitBranch className="h-3 w-3 text-accent sm:h-4 sm:w-4" />
-                    <span>Project Catalog</span>
+                  <Button variant="accent" className="w-full gap-2 px-5 text-xs shadow-glow-accent transition-transform hover:-translate-y-0.5 hover:shadow-glow-accent sm:h-12 sm:w-auto sm:px-6 sm:text-sm">
+                    <Layers className="h-4 w-4" />
+                    <span>View Projects</span>
+                    <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
                 <Link to="/contact" className="w-full sm:w-auto">
-                  <Button variant="cyber" className="w-full gap-1 px-2 text-[10px] transition-all hover:-translate-y-0.5 sm:w-auto sm:gap-2 sm:px-6 sm:text-sm sm:h-12">
-                    <Mail className="h-3 w-3 sm:h-4 sm:w-4" />
-                    Contact Me
+                  <Button variant="outline" className="w-full gap-2 px-5 text-xs transition-all hover:-translate-y-0.5 hover:shadow-glow-subtle sm:h-12 sm:w-auto sm:px-6 sm:text-sm">
+                    <Mail className="h-4 w-4 text-accent" />
+                    <span>Contact Me</span>
                   </Button>
                 </Link>
+                <a
+                  href="https://drive.google.com/file/d/191T50NAoCPG-sw_zY18VHDOsJ59HyCg0/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-1.5 text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-accent hover:underline sm:w-auto sm:justify-start sm:text-sm"
+                >
+                  <FileDown className="h-4 w-4" />
+                  <span>Resume</span>
+                </a>
               </div>
 
               <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-border/70 pt-5 font-mono">
                 <div>
                   <p className="text-lg font-bold text-primary">04</p>
-                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Projects</p>
-                </div>
-                <div>
-                  <p className="text-lg font-bold text-primary">04</p>
-                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Core technologies</p>
+                  <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Projects</p>
                 </div>
                 <div>
                   <p className="text-lg font-bold text-primary">01</p>
-                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Publication</p>
+                  <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Publication</p>
+                </div>
+                <div>
+                  <p className="text-lg font-bold text-primary">20+</p>
+                  <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Technologies</p>
                 </div>
               </div>
             </div>
@@ -184,7 +191,7 @@ export function Homepage() {
                 <span>PROJECTS</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">Selected Projects</h2>
-              <p className="text-muted-foreground text-sm mt-1 max-w-xl font-mono">
+              <p className="text-muted-foreground text-sm mt-1 max-w-xl">
                 A quick look at selected work — open a project for the full overview, stack, and links.
               </p>
             </div>
@@ -274,7 +281,7 @@ export function Homepage() {
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
             <Badge variant="accent" className="font-mono text-xs px-3 py-1">TECH STACK</Badge>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">Technical Skills</h2>
-            <p className="text-muted-foreground text-sm font-mono">
+            <p className="text-muted-foreground text-sm">
               Tools and technologies I’ve worked with across my projects.
             </p>
           </div>
@@ -310,7 +317,7 @@ export function Homepage() {
           <div className="text-center max-w-xl mx-auto mb-10 space-y-3">
             <Badge variant="accent" className="font-mono text-xs px-3 py-1">ACADEMIC BACKGROUND</Badge>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">Education & Experience</h2>
-            <p className="text-muted-foreground text-sm font-mono">
+            <p className="text-muted-foreground text-sm">
               My education and thesis project; I’m at the beginning of my professional journey.
             </p>
           </div>

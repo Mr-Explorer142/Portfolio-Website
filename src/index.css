@@ -60,15 +60,6 @@
   html {
     scroll-behavior: smooth;
   }
-
-  html.app-preloading #root {
-    opacity: 0;
-  }
-
-  html.app-preloading,
-  html.app-preloading body {
-    background-color: oklch(var(--background));
-  }
 }
 
 /* Custom Cyber grid & scanline subtle effects */
@@ -77,93 +68,6 @@
   background-image: 
     linear-gradient(to right, oklch(40% 0.08 240 / 0.18) 1px, transparent 1px),
     linear-gradient(to bottom, oklch(40% 0.08 240 / 0.18) 1px, transparent 1px);
-}
-
-.intro-loader {
-  animation: intro-loader-enter 450ms ease-out both;
-}
-
-.intro-loader-leaving {
-  animation: intro-loader-leave 500ms ease-in both;
-  pointer-events: none;
-}
-
-.intro-loader-grid {
-  background-image:
-    linear-gradient(to right, oklch(var(--accent) / 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(var(--accent) / 0.1) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse at center, black, transparent 70%);
-}
-
-.intro-logo-mark {
-  animation: intro-logo-pulse 1.5s ease-in-out infinite;
-}
-
-.intro-kicker,
-.intro-command {
-  animation: intro-text-rise 600ms 180ms ease-out both;
-}
-
-.intro-cursor {
-  animation: hero-cursor-blink 850ms steps(2, start) infinite;
-}
-
-@keyframes intro-loader-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes intro-loader-leave {
-  from { opacity: 1; }
-  to { opacity: 0; visibility: hidden; }
-}
-
-@keyframes intro-logo-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 20px -5px oklch(var(--accent) / 0.45); }
-  50% { transform: scale(1.06); box-shadow: 0 0 32px -4px oklch(var(--accent) / 0.75); }
-}
-
-@keyframes intro-text-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animated-card-border {
-  --card-border-angle: 0deg;
-  border-color: transparent !important;
-}
-
-.animated-card-border::before {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  padding: 1px;
-  border-radius: inherit;
-  content: "";
-  background: conic-gradient(
-    from var(--card-border-angle),
-    transparent 0deg,
-    oklch(var(--accent) / 0.12) 55deg,
-    oklch(var(--accent) / 0.8) 105deg,
-    transparent 165deg,
-    transparent 360deg
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.7;
-  animation: card-border-spin 8s linear infinite;
-  transition: opacity 200ms ease;
-}
-
-.animated-card-border > * {
-  position: relative;
-  z-index: 1;
-}
-
-.animated-card-border:hover::before {
-  opacity: 1;
 }
 
 .terminal-animated-border {
@@ -213,22 +117,10 @@
   z-index: 1;
 }
 
-@property --card-border-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 @property --terminal-border-angle {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
-}
-
-@keyframes card-border-spin {
-  to {
-    --card-border-angle: 360deg;
-  }
 }
 
 @keyframes terminal-border-spin {
@@ -252,25 +144,6 @@
   background: oklch(78% 0.16 205);
 }
 
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-@keyframes hero-grid-drift {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 32px 32px;
-  }
-}
-
 @keyframes hero-cursor-blink {
   50% {
     opacity: 0;
@@ -281,31 +154,11 @@
   background-image: radial-gradient(oklch(78% 0.16 205 / 0.45) 1px, transparent 1.5px);
   background-size: 24px 24px;
   mask-image: linear-gradient(to bottom, black, transparent 80%);
-  animation: hero-grid-drift 32s linear infinite;
 }
 
 .hero-portrait-glow {
   background: radial-gradient(ellipse, oklch(78% 0.16 205 / 0.2), transparent 68%);
   filter: blur(20px);
-}
-
-.hero-portrait-scan::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 4px,
-    oklch(78% 0.16 205 / 0.045) 5px,
-    transparent 6px
-  );
-}
-
-.hero-float-badge {
-  animation: hero-float 5s ease-in-out infinite;
-  animation-delay: var(--float-delay, 0ms);
 }
 
 .hero-tech-laravel {
@@ -379,17 +232,8 @@
 
   .route-enter,
   .hero-dot-grid,
-  .hero-float-badge,
   .hero-cursor,
-  .animated-card-border::before,
   .terminal-animated-border {
-    animation: none;
-  }
-
-  .intro-loader,
-  .intro-logo-mark,
-  .intro-kicker,
-  .intro-command {
     animation: none;
   }
 

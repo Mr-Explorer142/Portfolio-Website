@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { BookOpen, FolderGit2, House, Mail, Moon, Send, Sun, Terminal } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { profile } from "../data/profile";
 import { Button } from "./ui/button";
 
 export function Navbar() {
-  const navbarName = "Mr.Explorer";
+  const navbarName = profile.name;
   const location = useLocation();
   const isHome = location.pathname === "/";
   const isCatalog = location.pathname === "/projects";
@@ -16,6 +15,7 @@ export function Navbar() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.classList.toggle("light-mode", !isDark);
     document.documentElement.style.colorScheme = isDark ? "dark" : "light";
     window.localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
   }, [isDark]);
@@ -102,33 +102,6 @@ export function Navbar() {
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-          <div className="flex items-center gap-1 border-r border-border pr-2 sm:pr-3 mr-1">
-            <a
-              href={profile.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="w-8 h-8 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-accent hover:border-accent hover:bg-accent/10 transition-colors"
-              aria-label="GitHub profile"
-            >
-              <FaGithub className="w-4 h-4" />
-            </a>
-            <a
-              href={profile.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="w-8 h-8 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-accent hover:border-accent hover:bg-accent/10 transition-colors"
-              aria-label="LinkedIn profile"
-            >
-              <FaLinkedin className="w-4 h-4" />
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              className="w-8 h-8 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-accent hover:border-accent hover:bg-accent/10 transition-colors"
-              aria-label={`Email ${navbarName}`}
-            >
-              <Mail className="w-4 h-4" />
-            </a>
-          </div>
 
           <Link to="/contact">
             <Button size="sm" variant="cyber" className="hidden sm:inline-flex gap-1.5">
